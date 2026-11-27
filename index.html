@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logan's Wonderous Winter Wish List</title>
+  <meta name="description" content="Logan's Wonderous Winter Wish List — holiday gift ideas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-frame">
+    <!-- Top double rule -->
+    <div class="top-rule" aria-hidden="true"></div>
+
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="season-row">
+          <span class="season-label" id="seasonLabel">Holiday 2026</span>
+          <span class="rule-ornament" aria-hidden="true">
+            <!-- Subtle botanical pine & holly berry motif -->
+            <svg width="72" height="18" viewBox="0 0 72 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 9H24M48 9H70" stroke="#A6824B" stroke-width="0.9" stroke-linecap="round"/>
+              <path d="M27 9C29.5 5.5 33 4.5 36 9C33 13.5 29.5 12.5 27 9Z" stroke="#1B3B2B" stroke-width="1.1"/>
+              <path d="M45 9C42.5 5.5 39 4.5 36 9C39 13.5 42.5 12.5 45 9Z" stroke="#1B3B2B" stroke-width="1.1"/>
+              <circle cx="36" cy="9" r="2.1" fill="#8B2635"/>
+              <circle cx="34.1" cy="6.4" r="1.2" fill="#8B2635"/>
+              <circle cx="37.9" cy="6.4" r="1.2" fill="#8B2635"/>
+            </svg>
+          </span>
+          <span class="item-total" id="totalCountLabel">31 Items</span>
+        </div>
+
+        <h1 class="site-title" id="siteTitle">Logan's Wonderous Winter Wish List</h1>
+        <p class="site-subtitle" id="siteSubtitle">
+          A few gift ideas for the holidays — click any item to view or purchase.
+        </p>
+
+        <div class="masthead-actions">
+          <a id="amazonListLink" class="text-action" href="#" target="_blank" rel="noopener noreferrer">
+            Open original Amazon list
+            <span aria-hidden="true">↗</span>
+          </a>
+          <span class="action-sep" aria-hidden="true">·</span>
+          <button type="button" id="printBtn" class="text-action">Print list</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="catalog-wrap">
+      <!-- Filter & sort bar -->
+      <section class="controls" aria-label="Filter and sort wishlist">
+        <nav class="category-nav" id="categoryNav" aria-label="Categories"></nav>
+
+        <div class="controls-secondary">
+          <div class="search-field">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M20 20L16.2 16.2" stroke-linecap="round"/>
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search items, authors, brands…"
+              aria-label="Search wishlist items"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="select-group">
+            <label class="select-wrap">
+              <span class="sr-only">Price range</span>
+              <select id="priceFilter" aria-label="Filter by price">
+                <option value="all">Any price</option>
+                <option value="under-20">Under $20</option>
+                <option value="20-40">$20 – $40</option>
+                <option value="over-40">$40 &amp; up</option>
+              </select>
+            </label>
+
+            <label class="select-wrap">
+              <span class="sr-only">Sort items</span>
+              <select id="sortSelect" aria-label="Sort items">
+                <option value="default">List order</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+                <option value="title-asc">Title: A – Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <div class="results-bar">
+        <p class="results-summary" id="resultsSummary" aria-live="polite"></p>
+        <button type="button" class="reset-link" id="resetFiltersBtn" hidden>Clear filters</button>
+      </div>
+
+      <!-- Product grid -->
+      <section class="gift-grid" id="giftGrid" aria-label="Wishlist items"></section>
+
+      <!-- Empty state -->
+      <div class="empty-state" id="emptyState" hidden>
+        <p class="empty-title">No matching items</p>
+        <p class="empty-copy">Try a different search term or clear your active filters.</p>
+        <button type="button" class="btn-secondary" id="emptyResetBtn">Show all items</button>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-rule" aria-hidden="true">
+        <svg width="44" height="12" viewBox="0 0 44 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 6H15M29 6H43" stroke="#CBBFA9" stroke-width="1"/>
+          <path d="M22 1.5L25.5 6L22 10.5L18.5 6L22 1.5Z" stroke="#A6824B" stroke-width="1"/>
+          <circle cx="22" cy="6" r="1.4" fill="#8B2635"/>
+        </svg>
+      </div>
+      <p class="footer-note">
+        Prices reflect Amazon at the time the list was updated (<span id="lastUpdatedLabel"></span>) and may change slightly on Amazon.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Quick-look modal -->
+  <div class="modal-backdrop" id="detailModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close details">×</button>
+      <div class="modal-layout">
+        <div class="modal-media" id="modalMedia"></div>
+        <div class="modal-body">
+          <p class="modal-category" id="modalCategory"></p>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <p class="modal-subtitle" id="modalSubtitle"></p>
+          <p class="modal-price" id="modalPrice"></p>
+          <div class="modal-note" id="modalNote" hidden></div>
+          <p class="modal-fulltitle" id="modalFullTitle"></p>
+          <div class="modal-actions">
+            <a class="btn-primary" id="modalAmazonBtn" href="#" target="_blank" rel="noopener noreferrer">
+              View on Amazon <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/items.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
