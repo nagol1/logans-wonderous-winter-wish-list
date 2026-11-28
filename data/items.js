@@ -18,6 +18,21 @@ window.WISHLIST_DATA = {
   ],
   items: [
     {
+      id: "IW1D9K3W0ISRK",
+      asin: "B0DG8GKN5N",
+      isIdea: false,
+      title: "Anker 240W USB-C Fast Charging Cable (2-Pack, 6 ft)",
+      fullTitle: "Anker USB C Cable, 240W Type C Fast Charging Cord (2-Pack, 6 ft, Black) | USB 2.0 for iPhone 18 / 17 / 16 / 15 Series, MacBook Pro 2020, and More",
+      subtitle: "Anker · 2-Pack, 6 ft, Black",
+      category: "Tech & Everyday",
+      price: "$21.99",
+      priceNum: 21.99,
+      url: "https://www.amazon.com/dp/B0DG8GKN5N",
+      image: "https://m.media-amazon.com/images/I/41U8KGcMRvL._AC_SL600_.jpg",
+      imageThumb: "https://m.media-amazon.com/images/I/41U8KGcMRvL._SS135_.jpg",
+      note: ""
+    },
+    {
       id: "I3VDMJ2VR5GAH2",
       asin: "1950911063",
       isIdea: false,
